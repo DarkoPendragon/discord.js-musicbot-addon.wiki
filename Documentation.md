@@ -1,6 +1,25 @@
 # GitHub Wiki Documentation
 ## key documentation of discord.js-musicbot-addon
 ***
+__The commands available are: (default names)__  
+* `musichelp [command]`: Displays help text for commands by this addon, or help for a specific command.
+* `play <url>|<search string>`: Play audio from YouTube.
+* `skip [number]`: Skip a song or multi songs with skip [some number],
+* `queue [index]`: Display the current queue or and item from the queue.
+* `pause`: Pause music playback.
+* `resume`: Resume music playback.
+* `volume <number>`: Adjust the playback volume between 1 and 200.
+* `leave`: Leaves the currently connected voice channel.
+* `join`: Joins your currently connected channel.
+* `clearqueue`: Clears the song queue.
+
+__Permissions:__  
+* If `anyoneCanSkip` is true, anyone can skip songs in the queue.
+* If `anyoneCanAdjust` is true, anyone can adjust the volume.
+* If `ownerOverMember` is true, the set ID of the user (`botOwner`) will over-ride CanAjust and CanSkip.  
+* If `anyoneCanLeave` is true, anyone can make the bot leave the channel.
+* If `anyoneCanJoin` is true, anyone can make the bot join a channel.  
+  
 # Functions Outside The Bot
 ***
 As of v11, the bot now uses exports to pass data along _after_ the bot has been started. As of v12.0.3 there are now several "easy-exports" that allow you to change/do things outside of the bot, assuming you have the bots data saved somewhere (an example of how to do so would be `/examples/classBotExample.js`). Replace `Music` with the music object after it has been started. A quick example:
