@@ -1,3 +1,6 @@
+# Please note that this doc section is currently out of date.
+***
+
 # GitHub Wiki Documentation
 ## key documentation of discord.js-musicbot-addon
 ***
@@ -8,21 +11,20 @@ __The commands available are: (default names)__
 * `queue [index]`: Display the current queue or and item from the queue.
 * `pause`: Pause music playback.
 * `resume`: Resume music playback.
+* `remove <position>`: Removes a song from the queue. 
 * `volume <number>`: Adjust the playback volume between 1 and 200.
 * `leave`: Leaves the currently connected voice channel.
-* `join`: Joins your currently connected channel.
 * `clearqueue`: Clears the song queue.
 
 __Permissions:__  
 * If `anyoneCanSkip` is true, anyone can skip songs in the queue.
 * If `anyoneCanAdjust` is true, anyone can adjust the volume.
 * If `ownerOverMember` is true, the set ID of the user (`botOwner`) will over-ride CanAjust and CanSkip.  
-* If `anyoneCanLeave` is true, anyone can make the bot leave the channel.
-* If `anyoneCanJoin` is true, anyone can make the bot join a channel.  
+* If `anyoneCanLeave` is true, anyone can make the bot leave the channel.  
   
 # Functions Outside The Bot
 ***
-As of v11, the bot now uses exports to pass data along _after_ the bot has been started. As of v12.0.3 there are now several "easy-exports" that allow you to change/do things outside of the bot, assuming you have the bots data saved somewhere (an example of how to do so would be `/examples/classBotExample.js`). Replace `Music` with the music object after it has been started. A quick example:
+As of v11, the bot now uses exports to pass data along _after_ the bot has been started. As of v12.0.3 there are now several "easy-exports" that allow you to change/do things outside of the bot, assuming you have the bots data saved somewhere. Replace `Music` with the music object after it has been started. A quick example:
 ```js
 const Discord = require('discord.js');
 class Bot extends Discord.Client {
@@ -37,11 +39,11 @@ client.music.start(client, {
   youtubeKey: "APIKEY"
 });
 
-const failureNote = client.music.note("fail", "That thing you just did failed!"); // musicbot.note() function.
+const failureNote = client.music.bot.note("fail", "That thing you just did failed!"); // musicbot.note() function.
 // failureNote will equal: ':no_entry_sign: | That thing you just did failed!'
 
 // Change the YouTube key provided at Music.start()
-client.music.changeKey("YouTubeApiKeyString").then((res) => {
+client.music.bot.changeKey("YouTubeApiKeyString").then((res) => {
   // Will resolve with the new <musicbot> object.
 }).catch(console.error); // Errors if no key or the tyeof the key isn't a string.
 
