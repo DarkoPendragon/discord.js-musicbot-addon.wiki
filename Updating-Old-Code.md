@@ -1,4 +1,4 @@
-# discord.js-musicbot-addon v11 Examples
+# discord.js-musicbot-addon v11 And Up Examples
 ***
 Version 11 brings a major new feature to the music bot. Better export handling!  
 You can now access the data from the music bot after set the options and starting it. Version 11 also changes how the bot is started/called. Follow as below:  
