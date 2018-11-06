@@ -1,7 +1,7 @@
 # Installation & Troubleshooting
 ***
 # Installation
-
+If this does not solve your problem feel free to drop by [the discord server](https://discord.gg/FKYrX4X).  
 __In Command Line:__  
 1. `npm i discord.js`  
 2. `npm i node-opus`  or  `npm i opusscript`
